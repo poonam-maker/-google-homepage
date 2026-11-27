@@ -14,6 +14,10 @@ const CONFIG = {
   // 4. GTM / Meta Pixel IDs — injected dynamically so one config change covers all pages
   GTM_IDS: ["GTM-K34XKB59", "GTM-WCBNSWTP"],
   META_PIXEL_ID: "2408756286271482",
+
+  // 5. HubSpot tracking (portal 343526399) and Google Ads tag
+  HUBSPOT_SCRIPT: "https://js-na3.hs-scripts.com/343526399.js",
+  GOOGLE_ADS_ID: "AW-18583460015",
 };
 
 /* ============================================================
@@ -35,6 +39,26 @@ function injectTracking() {
   const mp = document.createElement("script");
   mp.innerHTML = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${CONFIG.META_PIXEL_ID}');fbq('track','PageView');`;
   document.head.appendChild(mp);
+
+  // HubSpot tracking code (also captures website form submissions as contacts)
+  if (!document.getElementById("hs-script-loader")) {
+    const hs = document.createElement("script");
+    hs.id = "hs-script-loader";
+    hs.async = true;
+    hs.defer = true;
+    hs.src = CONFIG.HUBSPOT_SCRIPT;
+    document.head.appendChild(hs);
+  }
+
+  // Google Ads tag
+  const ga = document.createElement("script");
+  ga.async = true;
+  ga.src = `https://www.googletagmanager.com/gtag/js?id=${CONFIG.GOOGLE_ADS_ID}`;
+  document.head.appendChild(ga);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  gtag("js", new Date());
+  gtag("config", CONFIG.GOOGLE_ADS_ID);
 }
 
 /* Push a custom event to GTM dataLayer + fire a Meta Pixel custom event */
