@@ -59,6 +59,15 @@ function injectTracking() {
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
   gtag("js", new Date());
   gtag("config", CONFIG.GOOGLE_ADS_ID);
+
+  // Google Ads conversion: "Submit lead form", counted when the thank-you page loads
+  if (location.pathname.includes("thank-you")) {
+    gtag("event", "conversion", {
+      send_to: "AW-18583460015/rxX0CNjcibsdEK-xpJ1F",
+      value: 1.0,
+      currency: "CAD",
+    });
+  }
 }
 
 /* Push a custom event to GTM dataLayer + fire a Meta Pixel custom event */
