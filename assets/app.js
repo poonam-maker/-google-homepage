@@ -18,6 +18,9 @@ const CONFIG = {
   // 5. HubSpot tracking (portal 343526399) and Google Ads tag
   HUBSPOT_SCRIPT: "https://js-na3.hs-scripts.com/343526399.js",
   GOOGLE_ADS_ID: "AW-18583460015",
+
+  // 6. Brunette's own GA4 Google tag (property "Pet Planet Brunette Daycare")
+  GOOGLE_TAG_ID: "GTM-P8WGS8DB",
 };
 
 /* ============================================================
@@ -50,6 +53,12 @@ function injectTracking() {
     document.head.appendChild(hs);
   }
 
+  // Brunette GA4 Google tag
+  const gt = document.createElement("script");
+  gt.async = true;
+  gt.src = `https://www.googletagmanager.com/gtm.js?id=${CONFIG.GOOGLE_TAG_ID}`;
+  document.head.appendChild(gt);
+
   // Google Ads tag
   const ga = document.createElement("script");
   ga.async = true;
@@ -62,6 +71,8 @@ function injectTracking() {
 
   // Google Ads conversion: "Submit lead form", counted when the thank-you page loads
   if (location.pathname.includes("thank-you")) {
+    // GA4 lead event for the Brunette property (mark generate_lead as a key event in GA4)
+    gtag("event", "generate_lead", { form_name: "booking", currency: "CAD", value: 1.0 });
     gtag("event", "conversion", {
       send_to: "AW-18583460015/rxX0CNjcibsdEK-xpJ1F",
       value: 1.0,
