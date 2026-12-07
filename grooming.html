@@ -18,6 +18,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
+<style>
+  .form-field { display:flex; flex-direction:column; gap:6px; }
+  .form-field label { font-size:0.88rem; font-weight:600; color:var(--bark-deep); }
+  .form-field input, .form-field select, .form-field textarea {
+    border:1.5px solid var(--bone); border-radius:8px; padding:11px 14px;
+    font-family:inherit; font-size:0.95rem; color:var(--bark-deep);
+    background:#fff; outline:none; width:100%; box-sizing:border-box;
+    transition:border-color 0.15s;
+  }
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+    border-color:var(--bark);
+  }
+  .form-field textarea { resize:vertical; }
+  @media (max-width: 600px) {
+    #groomingForm > div { grid-template-columns: 1fr !important; }
+    #groomingForm .form-field[style*="grid-column"] { grid-column: auto !important; }
+  }
+</style>
 </head>
 <body>
 
@@ -59,8 +77,8 @@
       <h1>Gentle grooming for every breed</h1>
       <p class="lede" style="margin-top: 14px;">From a refreshing bath to nail care and brushing, every spa session is calm, safe and tailored to your dog. Add spa services to any daycare day, your pup goes home clean and you skip the bathtub battle.</p>
       <div class="hero-actions" style="margin-top: 24px;">
-        <a class="btn btn-primary" href="book.html">New here? Book a free first visit</a>
-        <a class="btn btn-ghost" href="tel:7783971364">Call to book grooming</a>
+        <a class="btn btn-primary" href="#grooming-request">Request a grooming appointment</a>
+        <a class="btn btn-ghost" href="tel:7783971364">Call 778-397-1364</a>
       </div>
     </div>
     <img class="hero-side-img" src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=800&q=80" alt="Dog enjoying a gentle bath at the Pet Planet spa">
@@ -107,6 +125,99 @@
       <img src="https://images.unsplash.com/photo-1598875791852-8a88a7e4c45e?w=800&q=80" alt="Freshly groomed Yorkshire terrier" style="width:380px;max-width:100%;border-radius:16px;object-fit:cover;">
       <p style="flex:1;min-width:260px;font-size:1.1rem;line-height:1.7;margin:0;">Every session is built around gentle handling, safe products and a calm atmosphere, so grooming becomes something your dog actually enjoys.</p>
     </div>
+  </div>
+</section>
+
+<section id="grooming-request" style="background:var(--bone-lighter);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Book online</span>
+      <h2>Request a grooming appointment</h2>
+      <p>Fill in the form and we'll confirm your appointment by phone or email within one business day. This is a request — not a confirmed booking — until you hear from us.</p>
+    </div>
+    <form id="groomingForm" style="max-width:640px;margin:0 auto;" novalidate>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div class="form-field" style="grid-column:1/-1;">
+          <label for="g_name">Your name <span style="color:var(--bark);">*</span></label>
+          <input type="text" id="g_name" name="parent_name" placeholder="Jane Smith" required>
+        </div>
+        <div class="form-field">
+          <label for="g_email">Email <span style="color:var(--bark);">*</span></label>
+          <input type="email" id="g_email" name="email" placeholder="jane@example.com" required>
+        </div>
+        <div class="form-field">
+          <label for="g_phone">Phone <span style="color:var(--bark);">*</span></label>
+          <input type="tel" id="g_phone" name="phone" placeholder="778-555-0100" required>
+        </div>
+        <div class="form-field">
+          <label for="g_dog_name">Dog's name <span style="color:var(--bark);">*</span></label>
+          <input type="text" id="g_dog_name" name="dog_name" placeholder="Biscuit" required>
+        </div>
+        <div class="form-field">
+          <label for="g_breed">Breed</label>
+          <input type="text" id="g_breed" name="breed" placeholder="e.g. Golden Retriever">
+        </div>
+        <div class="form-field">
+          <label for="g_weight">Dog's weight <span style="color:var(--bark);">*</span></label>
+          <select id="g_weight" name="dog_weight" required>
+            <option value="">Select weight range</option>
+            <option value="Toy – up to 10 lbs">Toy – up to 10 lbs</option>
+            <option value="Small – 11–20 lbs">Small – 11–20 lbs</option>
+            <option value="Medium – 21–45 lbs">Medium – 21–45 lbs</option>
+            <option value="Large – 46–70 lbs">Large – 46–70 lbs</option>
+            <option value="XLarge – 71–100 lbs">XLarge – 71–100 lbs</option>
+            <option value="XXLarge – 100 lbs+">XXLarge – 100 lbs+</option>
+          </select>
+        </div>
+        <div class="form-field" style="grid-column:1/-1;">
+          <label for="g_service">Service requested <span style="color:var(--bark);">*</span></label>
+          <select id="g_service" name="service" required>
+            <option value="">Select a service</option>
+            <optgroup label="Bath &amp; Full Haircut (bath, haircut, nails, ears)">
+              <option>Bath &amp; Full Haircut</option>
+            </optgroup>
+            <optgroup label="Bath &amp; Tidy (bath, light trim, nails)">
+              <option>Bath &amp; Tidy</option>
+            </optgroup>
+            <optgroup label="Add-ons &amp; standalone">
+              <option>Nail Trim – Clippers</option>
+              <option>Nail Trim – Dremel</option>
+              <option>Ear Cleaning</option>
+              <option>Ear Shaving</option>
+              <option>Eye Trim</option>
+              <option>Face Trim</option>
+              <option>Paw Trim</option>
+              <option>Sanitary Trim</option>
+              <option>Deshedding</option>
+              <option>Consultation</option>
+            </optgroup>
+            <optgroup label="Cat services">
+              <option>Cat – Brush out, no bath</option>
+              <option>Cat – Brush out with bath</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="g_date">Preferred date <span style="color:var(--bark);">*</span></label>
+          <input type="date" id="g_date" name="preferred_date" required>
+        </div>
+        <div class="form-field">
+          <label for="g_time">Preferred time</label>
+          <select id="g_time" name="preferred_time">
+            <option value="">No preference</option>
+            <option>Morning (before noon)</option>
+            <option>Afternoon (noon–5 PM)</option>
+          </select>
+        </div>
+        <div class="form-field" style="grid-column:1/-1;">
+          <label for="g_notes">Notes for the groomer</label>
+          <textarea id="g_notes" name="notes" rows="3" placeholder="Coat condition, any sensitivities, areas to avoid…"></textarea>
+        </div>
+      </div>
+      <div id="groomingMsg" style="display:none;margin-top:16px;padding:14px 18px;border-radius:10px;font-weight:600;"></div>
+      <button type="submit" class="btn btn-primary" style="margin-top:20px;width:100%;">Send booking request</button>
+      <p style="font-size:0.82rem;color:var(--ink-soft);margin-top:12px;text-align:center;">We'll confirm within one business day. For same-day bookings, please call <a href="tel:7783971364" style="color:var(--bark);">778-397-1364</a>.</p>
+    </form>
   </div>
 </section>
 
@@ -173,5 +284,95 @@
     <a href="https://petplanet.ca/policies/terms-of-service">Terms of Service</a>
   </span>
 </div><script src="assets/app.js?v=20261127b"></script>
+<script>
+(function(){
+  var ZAPIER_WEBHOOK = "ZAPIER_WEBHOOK_URL_HERE";
+  // Set to true to preview the form without sending real emails
+  var TEST_MODE = true;
+
+  var form = document.getElementById("groomingForm");
+  var msg  = document.getElementById("groomingMsg");
+  if (!form) return;
+
+  // Set min date to tomorrow
+  var dateInput = document.getElementById("g_date");
+  if (dateInput) {
+    var tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    dateInput.min = tomorrow.toISOString().split("T")[0];
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var btn = form.querySelector("button[type=submit]");
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+
+    if (TEST_MODE) {
+      setTimeout(function(){
+        showSuccess();
+        btn.disabled = false;
+        btn.textContent = "Send booking request";
+      }, 800);
+      return;
+    }
+
+    var payload = {
+      form_type: "grooming_request",
+      parent_name:    form.g_name.value.trim(),
+      email:          form.g_email.value.trim(),
+      phone:          form.g_phone.value.trim(),
+      dog_name:       form.g_dog_name.value.trim(),
+      breed:          form.g_breed.value.trim(),
+      dog_weight:     form.g_weight.value,
+      service:        form.g_service.value,
+      preferred_date: form.g_date.value,
+      preferred_time: form.g_time.value,
+      notes:          form.g_notes.value.trim()
+    };
+
+    fetch("submit.php", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(payload)
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (d.ok) {
+        if (ZAPIER_WEBHOOK !== "ZAPIER_WEBHOOK_URL_HERE") {
+          fetch(ZAPIER_WEBHOOK, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(payload)
+          }).catch(function(){});
+        }
+        showSuccess();
+      } else {
+        showError();
+      }
+    })
+    .catch(showError)
+    .finally(function(){
+      btn.disabled = false;
+      btn.textContent = "Send booking request";
+    });
+  });
+
+  function showSuccess(){
+    form.reset();
+    msg.style.display = "block";
+    msg.style.background = "var(--sage-light)";
+    msg.style.color = "var(--bark-deep)";
+    msg.textContent = "Request received! We'll confirm your appointment within one business day.";
+    msg.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+  function showError(){
+    msg.style.display = "block";
+    msg.style.background = "#fde8e8";
+    msg.style.color = "#7a2020";
+    msg.textContent = "Something went wrong. Please call us at 778-397-1364 to book.";
+  }
+})();
+</script>
 </body>
 </html>
