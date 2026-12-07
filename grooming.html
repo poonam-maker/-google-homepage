@@ -92,19 +92,68 @@
       <h2>Services and pricing</h2>
       <p>Enrolled daycare members save 10% on all spa services.</p>
     </div>
+    <p style="font-size:0.85rem;color:var(--ink-soft);margin-top:-8px;margin-bottom:24px;">Pricing is determined by breed, coat condition, and size — a groomer will confirm final pricing at check-in. Additional brushing, de-matting, and/or handling charges may apply.</p>
     <div class="grid-2">
       <div class="price-block">
-        <h3>Bathing and coat care</h3>
-        <div class="price-row"><span>Bath, varies by coat and size</span><strong>from $35</strong></div>
-        <div class="price-row"><span>Brushing</span><strong>$10</strong></div>
-        <div class="price-row"><span>Paw pad trim</span><strong>$17</strong></div>
+        <h3>Kennel Cut</h3>
+        <p style="font-size:0.85rem;color:var(--ink-soft);margin:0 0 10px;">Bath, blow dry, brushing, nail trim, paw pad trim, ear cleaning, and a clipper cut — same length all over.</p>
+        <div class="price-row"><span>Small</span><strong>$80</strong></div>
+        <div class="price-row"><span>Medium</span><strong>$95</strong></div>
+        <div class="price-row"><span>Large</span><strong>$115</strong></div>
+        <div class="price-row"><span>Giant</span><strong>$140</strong></div>
       </div>
       <div class="price-block">
-        <h3>Health and hygiene</h3>
-        <div class="price-row"><span>Nail trim</span><strong>$15</strong></div>
-        <div class="price-row"><span>Nail grind</span><strong>$20</strong></div>
-        <div class="price-row"><span>Ear cleaning</span><strong>$10</strong></div>
-        <div class="price-row"><span>Teeth brushing</span><strong>$10</strong></div>
+        <h3>Teddy Bear Cut</h3>
+        <p style="font-size:0.85rem;color:var(--ink-soft);margin:0 0 10px;">Bath, blow dry, brushing, nail trim, paw pad trim, ear cleaning, fluffy body &amp; fluffy face — requires extra scissor work.</p>
+        <div class="price-row"><span>Small</span><strong>$95</strong></div>
+        <div class="price-row"><span>Medium</span><strong>$110</strong></div>
+        <div class="price-row"><span>Large</span><strong>$130</strong></div>
+        <div class="price-row"><span>Giant</span><strong>$155</strong></div>
+      </div>
+      <div class="price-block">
+        <h3>De-Shedd + Cut</h3>
+        <p style="font-size:0.85rem;color:var(--ink-soft);margin:0 0 10px;">Bath, blow dry, brushing, nail trim, ear cleaning, full body de-shed in the bath and on the blow dry table, plus any type of cut.</p>
+        <div class="price-row"><span>Small</span><strong>$90</strong></div>
+        <div class="price-row"><span>Medium</span><strong>$105</strong></div>
+        <div class="price-row"><span>Large</span><strong>$125</strong></div>
+        <div class="price-row"><span>Giant</span><strong>$150</strong></div>
+      </div>
+      <div class="price-block">
+        <h3>Loose Tidy</h3>
+        <p style="font-size:0.85rem;color:var(--ink-soft);margin:0 0 10px;">Bath, blow dry, brush, nail trim, paw pad trim, ear cleaning, and a light trim — some feathering left.</p>
+        <div class="price-row"><span>Small</span><strong>$70</strong></div>
+        <div class="price-row"><span>Medium</span><strong>$80</strong></div>
+        <div class="price-row"><span>Large</span><strong>$100</strong></div>
+        <div class="price-row"><span>Giant</span><strong>$125</strong></div>
+      </div>
+      <div class="price-block">
+        <h3>Tight Tidy</h3>
+        <p style="font-size:0.85rem;color:var(--ink-soft);margin:0 0 10px;">Bath, blow dry, brush, nail trim, paw pad trim, ear cleaning, and a tight, straight trim — no feathering.</p>
+        <div class="price-row"><span>Small</span><strong>$80</strong></div>
+        <div class="price-row"><span>Medium</span><strong>$90</strong></div>
+        <div class="price-row"><span>Large</span><strong>$110</strong></div>
+        <div class="price-row"><span>Giant</span><strong>$135</strong></div>
+      </div>
+      <div class="price-block">
+        <h3>Bath &amp; Blow Dry</h3>
+        <p style="font-size:0.85rem;color:var(--ink-soft);margin:0 0 10px;">Strictly a bath and blow dry — no add-ons included.</p>
+        <div class="price-row"><span>Small</span><strong>$30</strong></div>
+        <div class="price-row"><span>Medium</span><strong>$40</strong></div>
+        <div class="price-row"><span>Large</span><strong>$50</strong></div>
+        <div class="price-row"><span>Giant</span><strong>$70</strong></div>
+      </div>
+    </div>
+    <div class="price-block" style="margin-top:24px;">
+      <h3>Add-ons</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
+        <div class="price-row"><span>Nail Trim</span><strong>$25</strong></div>
+        <div class="price-row"><span>Nail Grind / Dremel</span><strong>$35</strong></div>
+        <div class="price-row"><span>Ear Cleaning</span><strong>$10</strong></div>
+        <div class="price-row"><span>Teeth Brushing</span><strong>$15</strong></div>
+        <div class="price-row"><span>10-Minute Brush Out</span><strong>$10</strong></div>
+        <div class="price-row"><span>Paw Pad Trim</span><strong>$15</strong></div>
+        <div class="price-row"><span>Sanitary Trim</span><strong>$15</strong></div>
+        <div class="price-row"><span>Self-Wash</span><strong>$10 / 15 min</strong></div>
       </div>
     </div>
   </div>
@@ -159,41 +208,39 @@
         </div>
         <div class="form-field">
           <label for="g_weight">Dog's weight <span style="color:var(--bark);">*</span></label>
-          <select id="g_weight" name="dog_weight" required>
-            <option value="">Select weight range</option>
-            <option value="Toy – up to 10 lbs">Toy – up to 10 lbs</option>
-            <option value="Small – 11–20 lbs">Small – 11–20 lbs</option>
-            <option value="Medium – 21–45 lbs">Medium – 21–45 lbs</option>
-            <option value="Large – 46–70 lbs">Large – 46–70 lbs</option>
-            <option value="XLarge – 71–100 lbs">XLarge – 71–100 lbs</option>
-            <option value="XXLarge – 100 lbs+">XXLarge – 100 lbs+</option>
+          <select id="g_weight" name="dog_size" required>
+            <option value="">Select size</option>
+            <option>Small</option>
+            <option>Medium</option>
+            <option>Large</option>
+            <option>Giant</option>
           </select>
         </div>
         <div class="form-field" style="grid-column:1/-1;">
           <label for="g_service">Service requested <span style="color:var(--bark);">*</span></label>
           <select id="g_service" name="service" required>
             <option value="">Select a service</option>
-            <optgroup label="Bath &amp; Full Haircut (bath, haircut, nails, ears)">
-              <option>Bath &amp; Full Haircut</option>
+            <optgroup label="Full Groom (bath, blow dry, nail trim, ear cleaning + cut)">
+              <option>Kennel Cut</option>
+              <option>Teddy Bear Cut</option>
+              <option>De-Shedd + Cut</option>
             </optgroup>
-            <optgroup label="Bath &amp; Tidy (bath, light trim, nails)">
-              <option>Bath &amp; Tidy</option>
+            <optgroup label="Bath &amp; Tidy (bath, blow dry, nail trim, ear cleaning + tidy trim)">
+              <option>Loose Tidy</option>
+              <option>Tight Tidy</option>
             </optgroup>
-            <optgroup label="Add-ons &amp; standalone">
-              <option>Nail Trim – Clippers</option>
-              <option>Nail Trim – Dremel</option>
+            <optgroup label="Bath only">
+              <option>Bath &amp; Blow Dry</option>
+              <option>Self-Wash</option>
+            </optgroup>
+            <optgroup label="Add-ons">
+              <option>Nail Trim</option>
+              <option>Nail Grind / Dremel</option>
               <option>Ear Cleaning</option>
-              <option>Ear Shaving</option>
-              <option>Eye Trim</option>
-              <option>Face Trim</option>
-              <option>Paw Trim</option>
+              <option>Teeth Brushing</option>
+              <option>10-Minute Brush Out</option>
+              <option>Paw Pad Trim</option>
               <option>Sanitary Trim</option>
-              <option>Deshedding</option>
-              <option>Consultation</option>
-            </optgroup>
-            <optgroup label="Cat services">
-              <option>Cat – Brush out, no bath</option>
-              <option>Cat – Brush out with bath</option>
             </optgroup>
           </select>
         </div>
@@ -324,7 +371,7 @@
       phone:          form.g_phone.value.trim(),
       dog_name:       form.g_dog_name.value.trim(),
       breed:          form.g_breed.value.trim(),
-      dog_weight:     form.g_weight.value,
+      dog_size:       form.g_weight.value,
       service:        form.g_service.value,
       preferred_date: form.g_date.value,
       preferred_time: form.g_time.value,
