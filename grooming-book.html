@@ -157,6 +157,8 @@ fbq('track','PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2408756286271482&ev=PageView&noscript=1"/></noscript>
 <!-- End Meta Pixel -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>emailjs.init("5sHnYCLuHbTgo5WYM");</script>
 </head>
 <body>
 
@@ -805,6 +807,16 @@ fbq('track','PageView');
         if (ZAPIER_WEBHOOK !== "ZAPIER_WEBHOOK_URL_HERE") {
           fetch(ZAPIER_WEBHOOK, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)}).catch(function(){});
         }
+        // Send customer confirmation via EmailJS
+        emailjs.send("service_ydrqdl6", "template_scz0dv5", {
+          customer_name: payload.parent_name,
+          email:         payload.email,
+          dog_name:      payload.dog_name,
+          service:       payload.service,
+          date:          payload.preferred_date,
+          time:          payload.preferred_time
+        }).catch(function(){});
+
         if (typeof fbq === "function") fbq("track", "Lead");
         showStep(3);
       } else { showErr(); }
