@@ -495,6 +495,7 @@ fbq('track','PageView');
 <script>
 (function(){
   var ZAPIER_WEBHOOK = "ZAPIER_WEBHOOK_URL_HERE";
+  var WEB3FORMS_KEY = "c3f8043d-4757-4714-a461-80c7e403ec69";
   var TEST_MODE = false;
 
   /* ── state ── */
@@ -778,14 +779,31 @@ fbq('track','PageView');
       notes:          document.getElementById("g_notes").value.trim()
     };
 
-    fetch("submit.php", {
+    var w3payload = {
+      access_key:  WEB3FORMS_KEY,
+      subject:     "New Grooming Request — " + payload.dog_name,
+      from_name:   payload.parent_name,
+      replyto:     payload.email,
+      "Owner Name":    payload.parent_name,
+      "Owner Email":   payload.email,
+      "Owner Phone":   payload.phone,
+      "Dog Name":      payload.dog_name,
+      "Breed":         payload.breed,
+      "Dog Size":      payload.dog_size,
+      "Service":       payload.service,
+      "Date":          payload.preferred_date,
+      "Time":          payload.preferred_time,
+      "Notes":         payload.notes || "None"
+    };
+
+    fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
-      body: JSON.stringify(payload)
+      body: JSON.stringify(w3payload)
     })
     .then(function(r){ return r.json(); })
     .then(function(d){
-      if (d.ok) {
+      if (d.success) {
         if (ZAPIER_WEBHOOK !== "ZAPIER_WEBHOOK_URL_HERE") {
           fetch(ZAPIER_WEBHOOK, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)}).catch(function(){});
         }
