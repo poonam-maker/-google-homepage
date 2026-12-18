@@ -94,9 +94,10 @@ function injectSchema() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "name": "Pet Planet Brunette Dog Daycare",
+    "@id": "https://daycare.petplanet.ca/#business",
+    "name": "Pet Planet Brunette",
     "description": "Dog daycare, overnight boarding, grooming and spa in Coquitlam, BC. Your dog's first day is free.",
-    "url": "https://daycare.petplanet.ca",
+    "url": "https://daycare.petplanet.ca/",
     "telephone": "+17783971364",
     "email": "brunette@coquitlam.petplanet.ca",
     "address": {
@@ -114,18 +115,19 @@ function injectSchema() {
     },
     "openingHoursSpecification": [
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "06:00", "closes": "19:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "09:00", "closes": "17:00" }
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "17:00" }
     ],
     "priceRange": "$$",
-    "image": "https://daycare.petplanet.ca/wp-content/uploads/2025/09/petplanet_daycare_03-scaled.jpeg",
-    "sameAs": ["https://www.facebook.com/PetPlanetHealth/", "https://www.instagram.com/mypetplanethealth/"],
+    "image": "https://daycare.petplanet.ca/assets/puppy-social-club-banner.jpg",
+    "sameAs": ["https://www.facebook.com/Petplanetbrunette", "https://www.instagram.com/petplanetbrunette/"],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Dog Daycare Services",
       "itemListElement": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Dog Daycare" }, "price": "47.00", "priceCurrency": "CAD" },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Overnight Boarding" }, "price": "30.00", "priceCurrency": "CAD" },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Dog Grooming and Spa" }, "price": "35.00", "priceCurrency": "CAD" }
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Dog Daycare" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Overnight Boarding" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Dog Grooming and Spa" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Puppy Social Club training classes" } }
       ]
     }
   };
