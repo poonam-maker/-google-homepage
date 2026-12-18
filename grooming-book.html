@@ -446,7 +446,13 @@ fbq('track','PageView');
 
       <div class="field-row single">
         <div class="field">
-          <label for="g_notes">Anything else we should know?</label>
+          <label for="g_rabies">Rabies vaccination record <span style="color:var(--bark);font-size:.8rem;">(required)</span></label>
+          <div style="border:1.5px dashed var(--bone);border-radius:var(--radius);padding:14px 16px;background:var(--bone-lighter);display:flex;flex-direction:column;gap:6px;">
+            <input type="file" id="g_rabies" name="rabies_cert" accept="image/*,.pdf" style="font-size:.88rem;color:var(--ink);">
+            <p style="margin:0;font-size:.78rem;color:var(--muted);">Upload a photo or PDF of your dog's current rabies certificate. Accepted: JPG, PNG, PDF.</p>
+          </div>
+
+          <label for="g_notes" style="margin-top:4px;">Anything else we should know?</label>
           <textarea id="g_notes" name="notes" placeholder="Coat condition, temperament, previous grooming history, specific add-ons, etc."></textarea>
         </div>
       </div>
@@ -639,6 +645,7 @@ fbq('track','PageView');
     var phone = document.getElementById("g_phone").value.trim();
     var msg   = document.getElementById("bookMsg");
 
+    var rabies = document.getElementById("g_rabies");
     if (!name || !email || !phone) {
       msg.style.display = "block";
       msg.style.background = "#fde8e8";
@@ -646,6 +653,15 @@ fbq('track','PageView');
       msg.style.padding = "12px 16px";
       msg.style.borderRadius = "10px";
       msg.textContent = "Please fill in your name, email and phone number.";
+      return;
+    }
+    if (!rabies.files || !rabies.files.length) {
+      msg.style.display = "block";
+      msg.style.background = "#fde8e8";
+      msg.style.color = "#7a2020";
+      msg.style.padding = "12px 16px";
+      msg.style.borderRadius = "10px";
+      msg.textContent = "Please upload your dog's rabies vaccination certificate.";
       return;
     }
 
