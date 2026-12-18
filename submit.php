@@ -17,49 +17,73 @@ function oneLine($s) {
   return trim(str_replace(["\r", "\n"], " ", (string)$s));
 }
 
-$lines = [];
-foreach ($data as $key => $value) {
-  if (!is_scalar($value) || trim((string)$value) === "") continue;
-  $lines[] = oneLine($key) . ": " . trim((string)$value);
+$fullName  = oneLine($data["parent_name"] ?? $data["name"] ?? "");
+$firstName = $fullName !== "" ? explode(" ", $fullName)[0] : "there";
+$isGrooming = ($data["form_type"] ?? "") === "grooming_request";
+
+// ── Store notification email ──────────────────────────────────────────────
+if ($isGrooming) {
+  $storeSubject = "New Grooming Request — " . oneLine($data["dog_name"] ?? "Unknown Dog");
+  $storeBody  = "NEW GROOMING BOOKING REQUEST\n";
+  $storeBody .= str_repeat("=", 40) . "\n\n";
+  $storeBody .= "OWNER DETAILS\n";
+  $storeBody .= "Name:   " . $fullName . "\n";
+  $storeBody .= "Email:  " . $email . "\n";
+  $storeBody .= "Phone:  " . oneLine($data["phone"] ?? "—") . "\n\n";
+  $storeBody .= "DOG DETAILS\n";
+  $storeBody .= "Name:   " . oneLine($data["dog_name"] ?? "—") . "\n";
+  $storeBody .= "Breed:  " . oneLine($data["breed"] ?? "—") . "\n";
+  $storeBody .= "Size:   " . oneLine($data["dog_size"] ?? "—") . "\n\n";
+  $storeBody .= "APPOINTMENT REQUEST\n";
+  $storeBody .= "Service:  " . oneLine($data["service"] ?? "—") . "\n";
+  $storeBody .= "Date:     " . oneLine($data["preferred_date"] ?? "—") . "\n";
+  $storeBody .= "Time:     " . oneLine($data["preferred_time"] ?? "—") . "\n";
+  $notes = trim($data["notes"] ?? "");
+  if ($notes !== "") {
+    $storeBody .= "\nSPECIAL NOTES\n" . $notes . "\n";
+  }
+  $storeBody .= "\n" . str_repeat("-", 40) . "\n";
+  $storeBody .= "Reply-To: {$email}\n";
+  $storeBody .= "Sent from: groomingbook.petplanetbrunette.ca\n";
+} else {
+  $storeSubject = "New Website Enquiry — Pet Planet Brunette";
+  $lines = [];
+  foreach ($data as $key => $value) {
+    if (!is_scalar($value) || trim((string)$value) === "") continue;
+    $lines[] = oneLine($key) . ": " . trim((string)$value);
+  }
+  $storeBody = implode("\n", $lines);
 }
 
 $headers = "From: Pet Planet Brunette Website <{$MAIL_FROM}>\r\n"
          . "Reply-To: {$email}\r\n"
          . "Content-Type: text/plain; charset=UTF-8\r\n";
 
-$sent = mail($STORE_EMAIL, "New Lead", implode("\n", $lines), $headers, "-f" . $MAIL_FROM);
+$sent = mail($STORE_EMAIL, $storeSubject, $storeBody, $headers, "-f" . $MAIL_FROM);
 
-// Confirmation email to the person who submitted the form
-$fullName  = oneLine($data["parent_name"] ?? $data["name"] ?? "");
-$firstName = $fullName !== "" ? explode(" ", $fullName)[0] : "there";
-$services = [
-  "daycare" => "Dog Daycare",
-  "boarding" => "Overnight Boarding",
-  "grooming" => "Grooming & Spa",
-  "daycare-boarding" => "Daycare + Boarding",
-  "not-sure" => "Not sure yet",
-];
-$visitDate = isset($data["visit_date"]) ? strtotime($data["visit_date"]) : false;
-
-if ($visitDate) {
-  $confirmSubject = "We received your free first visit request - Pet Planet Brunette";
-  $details = "Date: " . date("l, F j, Y", $visitDate) . "\n"
-           . "Time: " . oneLine($data["visit_time"] ?? "") . "\n";
-  $svc = $data["service"] ?? "";
-  if ($svc !== "") $details .= "Service: " . ($services[$svc] ?? oneLine($svc)) . "\n";
-  $confirmBody = "Hi {$firstName},\n\n"
-    . "Thanks for booking your free first visit at Pet Planet Brunette. We've received your request:\n\n"
-    . $details . "\n"
-    . "Since this is your dog's first visit, please send us your dog's vaccination records before you come in. You can reply to this email with a photo or PDF of the records.\n\n"
-    . "Please also note that dogs 8 months and older must be spayed or neutered.\n\n"
-    . "Our team will follow up to confirm. If you need to change anything, just reply to this email or call us at (778) 397-1364.\n\n";
+// ── Customer confirmation email ───────────────────────────────────────────
+if ($isGrooming) {
+  $confirmSubject = "We received your grooming request — Pet Planet Brunette";
+  $confirmBody  = "Hi {$firstName},\n\n";
+  $confirmBody .= "Thanks for reaching out! We've received your grooming appointment request and will be in touch shortly to confirm your booking.\n\n";
+  $confirmBody .= "HERE'S WHAT WE RECEIVED:\n";
+  $confirmBody .= str_repeat("-", 32) . "\n";
+  $confirmBody .= "Dog:      " . oneLine($data["dog_name"] ?? "—") . " (" . oneLine($data["dog_size"] ?? "—") . ")\n";
+  $confirmBody .= "Service:  " . oneLine($data["service"] ?? "—") . "\n";
+  $confirmBody .= "Date:     " . oneLine($data["preferred_date"] ?? "—") . "\n";
+  $confirmBody .= "Time:     " . oneLine($data["preferred_time"] ?? "—") . "\n";
+  $notes2 = trim($data["notes"] ?? "");
+  if ($notes2 !== "") $confirmBody .= "Notes:    " . $notes2 . "\n";
+  $confirmBody .= str_repeat("-", 32) . "\n\n";
+  $confirmBody .= "If anything looks incorrect or you'd like to make a change, just reply to this email or call us at (778) 397-1364.\n\n";
+  $confirmBody .= "We look forward to seeing " . oneLine($data["dog_name"] ?? "your pup") . "!\n\n";
 } else {
-  $confirmSubject = "We received your message - Pet Planet Brunette";
-  $confirmBody = "Hi {$firstName},\n\n"
+  $confirmSubject = "We received your message — Pet Planet Brunette";
+  $confirmBody  = "Hi {$firstName},\n\n"
     . "Thanks for contacting Pet Planet Brunette. We've received your message and will get back to you soon. "
     . "If it's urgent, you can reach us at (778) 397-1364.\n\n";
 }
-$confirmBody .= "Pet Planet Brunette Dog Daycare\n822 Brunette Ave, Coquitlam, BC V3K 1C4\n";
+$confirmBody .= "Pet Planet Brunette Grooming & Spa\n822 Brunette Ave, Coquitlam, BC V3K 1C4\n(778) 397-1364\n";
 
 $confirmHeaders = "From: Pet Planet Brunette <{$MAIL_FROM}>\r\n"
                 . "Reply-To: {$STORE_EMAIL}\r\n"
