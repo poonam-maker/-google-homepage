@@ -418,7 +418,7 @@ body{font-family:'Lexend',sans-serif;background:var(--bone-lighter);color:var(--
         <div class="field">
           <label for="g_date">Preferred date</label>
           <input type="date" id="g_date" name="preferred_date">
-          <span id="g_date_err" style="color:#c0392b;font-size:.82rem;display:none;margin-top:4px;">Grooming is available Monday to Saturday — please choose another day.</span>
+          <span id="g_date_err" style="color:#c0392b;font-size:.82rem;display:none;margin-top:4px;">Grooming is available Monday to Friday — please choose another day.</span>
         </div>
         <div class="field">
           <label for="g_time">Preferred time</label>
@@ -612,7 +612,7 @@ body{font-family:'Lexend',sans-serif;background:var(--bone-lighter);color:var(--
     // Date string is YYYY-MM-DD; parse as local date to avoid timezone shift
     var parts = this.value.split("-");
     var chosen = new Date(+parts[0], +parts[1] - 1, +parts[2]);
-    if (chosen.getDay() === 0) { // Sunday
+    if (chosen.getDay() === 0 || chosen.getDay() === 6) { // Sunday or Saturday
       err.style.display = "block";
       this.value = "";
     } else {
