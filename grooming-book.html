@@ -804,6 +804,21 @@ fbq('track','PageView');
     .then(function(r){ return r.json(); })
     .then(function(d){
       if (d.success) {
+        // Customer confirmation email
+        var confirmPayload = {
+          access_key: WEB3FORMS_KEY,
+          subject:    "We received your grooming request — Pet Planet Brunette",
+          to_email:   payload.email,
+          from_name:  "Pet Planet Brunette",
+          replyto:    "brunette@coquitlam.petplanet.ca",
+          "Message":  "Hi " + payload.parent_name.split(" ")[0] + ",\n\nThanks for reaching out! We received your grooming request for " + payload.dog_name + " and will be in touch shortly to confirm your appointment.\n\nService: " + payload.service + "\nDate: " + payload.preferred_date + "\nTime: " + payload.preferred_time + "\n\nIf you need to make any changes, reply to this email or call us at (778) 397-1364.\n\nPet Planet Brunette Grooming & Spa\n822 Brunette Ave, Coquitlam, BC"
+        };
+        fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(confirmPayload)
+        }).catch(function(){});
+
         if (ZAPIER_WEBHOOK !== "ZAPIER_WEBHOOK_URL_HERE") {
           fetch(ZAPIER_WEBHOOK, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)}).catch(function(){});
         }
