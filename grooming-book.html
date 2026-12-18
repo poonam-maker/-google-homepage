@@ -418,6 +418,7 @@ body{font-family:'Lexend',sans-serif;background:var(--bone-lighter);color:var(--
         <div class="field">
           <label for="g_date">Preferred date</label>
           <input type="date" id="g_date" name="preferred_date">
+          <span id="g_date_err" style="color:#c0392b;font-size:.82rem;display:none;margin-top:4px;">We are closed on Sundays — please choose another day.</span>
         </div>
         <div class="field">
           <label for="g_time">Preferred time</label>
@@ -599,11 +600,24 @@ body{font-family:'Lexend',sans-serif;background:var(--bone-lighter);color:var(--
   document.getElementById("btn2Back").addEventListener("click", function(){ showStep(0); });
   document.getElementById("btn3Back").addEventListener("click", function(){ showStep(1); });
 
-  /* ── date min ── */
+  /* ── date min + Sunday block ── */
   var dateInput = document.getElementById("g_date");
   var tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
   dateInput.min = tomorrow.toISOString().split("T")[0];
+  dateInput.addEventListener("change", function() {
+    var err = document.getElementById("g_date_err");
+    if (!this.value) { err.style.display = "none"; return; }
+    // Date string is YYYY-MM-DD; parse as local date to avoid timezone shift
+    var parts = this.value.split("-");
+    var chosen = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    if (chosen.getDay() === 0) { // 0 = Sunday
+      err.style.display = "block";
+      this.value = "";
+    } else {
+      err.style.display = "none";
+    }
+  });
 
   /* ── submit ── */
   document.getElementById("submitBtn").addEventListener("click", function(){
