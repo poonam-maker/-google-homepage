@@ -36,3 +36,18 @@
   .post-card img { min-height: 0; height: 220px; }
   .post-card-text { padding: 24px 20px; }
 }
+/* Added with posts 2 to 6 */
+.post-body h3 { margin: 28px 0 8px; font-size: 1.15rem; }
+.post-body summary h3 { margin: 0; font-size: 1rem; }
+.post-body .post-narrow > ul { padding-left: 22px; margin-bottom: 18px; color: var(--ink-soft); }
+.post-body .post-narrow > ul li { margin-bottom: 8px; }
+.post-body li a { font-weight: 600; text-underline-offset: 3px; }
+.post-body li strong, .post-body th { color: var(--bark); }
+.table-scroll { overflow-x: auto; margin: 24px 0; }
+.post-body table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 0.95rem; }
+.post-body th, .post-body td { text-align: left; vertical-align: top; padding: 12px; border-bottom: 1px solid var(--bone); color: var(--ink-soft); }
+.post-body thead th { background: var(--sage-light); }
+.related { border-top: 1px solid var(--bone); margin-top: 48px; padding-top: 8px; }
+.related ul { padding-left: 22px; }
+.related li { margin-bottom: 8px; }
+.related h2 { margin-top: 28px; font-size: 1.3rem; }
