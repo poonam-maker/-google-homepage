@@ -159,6 +159,15 @@ fbq('track','PageView');
 <!-- End Meta Pixel -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>emailjs.init("5sHnYCLuHbTgo5WYM");</script>
+<!-- Google tag (Google Ads + GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18583460015"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18583460015');
+  gtag('config', 'G-MD1CS3MQ7S');
+</script>
 </head>
 <body>
 
@@ -781,6 +790,7 @@ fbq('track','PageView');
         }).catch(function(){});
 
         if (typeof fbq === "function") fbq("track", "Lead");
+        if (typeof gtag === "function") gtag('event', 'conversion', {'send_to': 'AW-18583460015/BSA6CP756dEdEK-xpJ1F'});
         showStep(3);
       } else { showErr(); }
     })
